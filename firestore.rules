@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function teacherDoc() { return /databases/$(database)/documents/config/teacher; }
+    function isTeacher() {
+      return signedIn() && exists(teacherDoc()) && get(teacherDoc()).data.uid == request.auth.uid;
+    }
+
+    // Tài khoản giáo viên: tài khoản Google đăng nhập đầu tiên sẽ được ghi vào đây, không ai sửa được nữa.
+    match /config/teacher {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Toàn bộ sổ lớp của giáo viên (lớp, học sinh, học phí, điểm): chỉ giáo viên.
+    match /teacher/{doc} {
+      allow read, write: if isTeacher();
+    }
+
+    // Bài tập được giao của từng lớp: ai có mã lớp thì đọc được, không liệt kê được.
+    match /portal/{key} {
+      allow get: if signedIn();
+      allow list, write: if isTeacher();
+    }
+
+    // Tài liệu giáo viên đính kèm.
+    match /files/{id} {
+      allow get: if signedIn();
+      allow list, write: if isTeacher();
+    }
+
+    // Học sinh đã vào lớp.
+    match /joins/{uid} {
+      allow read: if isTeacher() || (signedIn() && request.auth.uid == uid);
+      allow write: if signedIn() && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/portal/$(request.resource.data.key));
+    }
+
+    // Bài nộp: mỗi học sinh chỉ đọc và ghi bài của mình.
+    match /answers/{id} {
+      allow read: if isTeacher() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create, update: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.aid
+        && exists(/databases/$(database)/documents/portal/$(request.resource.data.key));
+      allow delete: if isTeacher();
+    }
+
+    // Điểm và nhận xét gửi về cho học sinh.
+    match /fb/{uid} {
+      allow read: if isTeacher() || (signedIn() && request.auth.uid == uid);
+      allow write: if isTeacher();
+    }
+  }
+}
