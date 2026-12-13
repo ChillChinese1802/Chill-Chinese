@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quản lý lớp tiếng Trung</title>
+<title>Chill Chinese</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
 <meta name="description" content="Ứng dụng quản lý lớp học online cho giáo viên dạy tiếng Trung, giao diện tiếng Việt. Giáo viên xem tổng quan lịch dạy, lịch tuần dạng lưới, quản lý lớp và học sinh, theo dõi học phí với nhãn màu, giao bài tập và chấm điểm có nhận xét chữ Hán và Pinyin. Bố cục thanh điều hướng bên trái kiểu bảng quản trị, có sao lưu và khôi phục file JSON.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -431,7 +433,7 @@ function render(){
  $('#sidenav').innerHTML=navHtml('nav');$('#tabnav').innerHTML=navHtml('tab');
  const fn={'tong-quan':vDash,'lich-day':vCal,'lop-hoc':vClasses,'hoc-phi':vFees,'bai-tap':vTasks}[view];
  $('#view').innerHTML=fn();
- document.title=VIEWS[view]+' · Quản lý lớp tiếng Trung';
+ document.title='Chill Chinese - '+VIEWS[view];
 }
 const gearBtn='<button class="btn sm ghost topact" data-a="settings" aria-label="Cài đặt và sao lưu"><svg class="icon" viewBox="0 0 24 24"><path d="M12 15v6M9 18l3 3 3-3"/><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/></svg>Sao lưu</button>';
 function head(title,sub,actions=''){return '<div class="top"><div><h1>'+esc(title)+'</h1>'+(sub?'<div class="sub">'+sub+'</div>':'')+'</div><div class="row">'+gearBtn+actions+'</div></div>'}
@@ -745,7 +747,7 @@ function guideModal(cid){const c=cls(cid),ss=studentsOf(cid);modal('Cho học si
 /* ---------- student mode ---------- */
 let ME='',PROF=null,PORTAL=null,FB={},MYSUB=null,ansFiles=[],stuSel=null,canWrite=true,stuTimer=null;
 async function startStudent(){
- document.body.classList.add('stu');document.title='Lớp tiếng Trung · Bài tập';
+ document.body.classList.add('stu');document.title='Chill Chinese - Bài tập';
  $('#view').innerHTML='<p class="muted">Đang mở lớp học…</p>';
  try{await FBX.au.authStateReady();if(!FBX.au.currentUser)await FBX.auth.signInAnonymously(FBX.au);ME=FBX.au.currentUser.uid}catch(e){$('#view').innerHTML='<div class="join"><h1>Chưa vào được lớp</h1><p class="muted">Không kết nối được máy chủ. Kiểm tra mạng rồi tải lại trang.</p></div>';return}
  assets=studentAssets;
