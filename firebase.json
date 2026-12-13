@@ -1,8 +1,0 @@
-{
-  "hosting": {
-    "site": "chillchinese",
-    "public": ".",
-    "ignore": ["firebase.json", "firestore.rules", "README.md", ".github/**", "**/.*"],
-    "headers": [{ "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }]
-  }
-}
