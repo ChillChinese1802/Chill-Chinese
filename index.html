@@ -12,8 +12,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#121417);--soft:light-dark(#f5f4f1,#1b1e22);--line:light-dark(#e6e3de,#2c3036);
 --ink:light-dark(#17191d,#ecebe7);--mute:light-dark(#62666e,#a3a7ae);
---side:light-dark(#17191d,#0b0c0e);--sideink:#d9d7d2;
---red:light-dark(#cf3a2c,#ef5a4a);--redsoft:light-dark(#fbe7e4,#3a1d1a);
+--side:light-dark(#163f78,#0c1f3d);--sideink:#dbe6f5;
+--red:light-dark(#1e5395,#6ea4ec);--redsoft:light-dark(#e6eef9,#16263d);--or:light-dark(#e07f1f,#f3a24e);--orsoft:light-dark(#fff1e2,#3a2a17);
 --ok:light-dark(#1d7a45,#5fcf8d);--okbg:light-dark(#e2f3e8,#173323);
 --warn:light-dark(#8a5a00,#f2c14e);--warnbg:light-dark(#fff1c7,#3a3015);
 --bad:light-dark(#bf2418,#ff7b6e);--badbg:light-dark(#fde2de,#3d1a17);
@@ -33,15 +33,17 @@ h2{font-size:20px;font-weight:700}
 h3{font-size:16px;font-weight:600}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);height:100%}
 .side{background:var(--side);color:var(--sideink);display:flex;flex-direction:column;padding:20px 14px;gap:4px;position:sticky;top:0;height:100vh;height:100dvh}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 6px 22px}
+.logo{width:52px;height:52px;border-radius:14px;background:#fff;object-fit:contain;padding:3px;flex:none}
+.logo.big{width:120px;height:120px;border-radius:24px;margin:0 auto 14px;display:block;padding:6px;box-shadow:0 6px 24px #163f7826}
 .seal{width:40px;height:40px;border-radius:9px;background:var(--red);color:#fff;display:grid;place-items:center;font:600 22px "Noto Sans SC",sans-serif;flex:none}
 .brand b{display:block;color:#fff;font-size:16px;line-height:1.2}
 .brand small{color:#9a9da3;font-size:13px}
 .nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--sideink);font-weight:500;min-height:44px}
 .nav:hover{background:#ffffff14}
-.nav.on{background:#fff;color:#17191d}
+.nav.on{background:#fff;color:#163f78}
 .nav svg,.tab svg,.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav .cnt{margin-left:auto;background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;font-weight:600}
+.nav .cnt{margin-left:auto;background:var(--or);color:#fff;border-radius:99px;font-size:12px;padding:0 7px;font-weight:600}
 .side .grow{flex:1}
 .sync{font-size:13px;color:#9a9da3;padding:6px 12px;display:flex;gap:8px;align-items:center}
 .dot{width:8px;height:8px;border-radius:50%;background:#777;flex:none}
@@ -72,7 +74,7 @@ main{overflow-y:auto;height:100vh;height:100dvh}
 .fig+.fig{border-left:1px solid var(--line);padding-left:18px}
 .fig b{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:700}
 .fig span{color:var(--mute);font-size:14px}
-.fig.hot b{color:var(--red)}
+.fig.hot b{color:var(--or)}
 .cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
 .panel{margin-bottom:28px}
 .phead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
@@ -124,7 +126,7 @@ textarea{min-height:80px;resize:vertical;line-height:1.5}
 .tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
 .tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr.click{cursor:pointer}.tbl tr.click:hover td{background:var(--soft)}
-.tbl .r{text-align:right}
+.tbl .r{text-align:right;white-space:nowrap}
 .scroll{overflow-x:auto}
 /* detail */
 .back{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-weight:600;background:none;border:0;padding:0;min-height:36px;margin-bottom:8px}
@@ -137,16 +139,16 @@ textarea{min-height:80px;resize:vertical;line-height:1.5}
 .cal{display:grid;grid-template-columns:54px repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .cal .hd{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:var(--soft);font-weight:600;font-size:14px}
 .cal .hd small{display:block;font-weight:400;color:var(--mute)}
-.cal .hd.now{background:var(--red);color:#fff}.cal .hd.now small{color:#ffe1dc}
+.cal .hd.now{background:var(--or);color:#fff}.cal .hd.now small{color:#fff3e6}
 .cal .tc{position:relative;border-right:0}
 .cal .hl{position:absolute;right:6px;font-size:12px;color:var(--mute);transform:translateY(-50%)}
 .cal .col{position:relative;border-left:1px solid var(--line);background-image:repeating-linear-gradient(to bottom,transparent 0 59px,var(--line) 59px 60px)}
-.cal .col.now{background-color:light-dark(#fff8f6,#1f1715)}
+.cal .col.now{background-color:light-dark(#fffaf3,#1f1a12)}
 .blk{position:absolute;border-radius:8px;padding:5px 7px;color:#fff;font-size:13px;line-height:1.3;overflow:hidden;cursor:pointer;border:0;text-align:left;box-shadow:0 1px 2px #0003}
 .blk b{display:block;font-size:13px}
 .blk.cf{outline:3px solid var(--bad);outline-offset:-1px}
-.nowl{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:2}
-.nowl::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.nowl{position:absolute;left:0;right:0;height:2px;background:var(--or);z-index:2}
+.nowl::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--or)}
 .warnbox{background:var(--badbg);color:var(--bad);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-weight:500}
 .okbox{background:var(--okbg);color:var(--ok);border-radius:12px;padding:10px 16px;margin-bottom:16px;font-weight:500;font-size:14px}
 .agenda{display:none}
@@ -213,6 +215,28 @@ textarea{min-height:80px;resize:vertical;line-height:1.5}
 .tabs{display:none}
 .sample{font-size:13px;color:var(--mute);margin-top:28px}
 .topact{display:none}
+.blk.held{opacity:.55;background-image:repeating-linear-gradient(135deg,#ffffff22 0 6px,transparent 6px 12px)}
+.ok-mark{font-weight:700}
+.mcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mcal .mh{padding:8px 6px;text-align:center;font-weight:600;font-size:14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.mcal .md{min-height:104px;padding:6px;border-top:1px solid var(--line);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.mcal .md:nth-child(7n+1){border-left:0}
+.mcal .md.out{background:var(--soft);opacity:.55}
+.mcal .dn{font-size:13px;font-weight:700;color:var(--mute)}
+.mcal .md.now .dn{background:var(--or);color:#fff;border-radius:99px;width:26px;height:26px;display:grid;place-items:center}
+.mchip{display:flex;gap:5px;align-items:center;border:0;border-radius:6px;padding:3px 6px;font-size:12px;font-weight:600;color:#fff;text-align:left;width:100%;overflow:hidden;white-space:nowrap;min-height:24px}
+.mchip span{overflow:hidden;text-overflow:ellipsis}
+.mchip.held{opacity:.55}
+.sesslist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sbtn{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px;text-align:left}
+.sbtn .bx{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-size:13px;color:#fff}
+.sbtn.on{border-color:var(--ok);background:var(--okbg)}.sbtn.on .bx{background:var(--ok);border-color:var(--ok)}
+.sbtn.future{opacity:.6}
+.feecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.fsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.fsum span{display:block;font-size:12px;color:var(--mute)}.fsum b{font-size:15px;white-space:nowrap}
+.figs.money b{font-size:clamp(22px,3vw,32px)}
+@media(max-width:600px){.mcal .md{min-height:76px;padding:4px 3px}.mchip{padding:2px 4px;font-size:11px}.mchip .nm{display:none}.fsum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .stu .side,.stu .tabs,.stu .topact{display:none!important}
 .stu .app{grid-template-columns:minmax(0,1fr)}
 .stu main{height:auto;overflow:visible;padding-bottom:0}
@@ -238,7 +262,7 @@ textarea{min-height:80px;resize:vertical;line-height:1.5}
  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:var(--side);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
  .tab{display:flex;flex-direction:column;align-items:center;gap:2px;color:#a8abb1;text-decoration:none;font-size:12px;font-weight:600;padding:6px 2px;border-radius:10px;min-height:52px;position:relative}
  .tab.on{color:#fff;background:#ffffff18}
- .tab .cnt{position:absolute;top:2px;right:calc(50% - 22px);background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:0 5px}
+ .tab .cnt{position:absolute;top:2px;right:calc(50% - 22px);background:var(--or);color:#fff;border-radius:99px;font-size:11px;padding:0 5px}
  .topact{display:flex}
  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fig:nth-child(3){border-left:0;padding-left:0}
@@ -266,7 +290,7 @@ textarea{min-height:80px;resize:vertical;line-height:1.5}
 <body>
 <div class="app">
  <aside class="side">
-  <div class="brand"><div class="seal">中</div><div><b>Lớp tiếng Trung</b><small>Sổ tay giáo viên</small></div></div>
+  <div class="brand"><img class="logo" src="logo.jpg" alt="Logo Chill Chinese"><div><b>Chill Chinese</b><small>轻松念中文 · Sổ lớp</small></div></div>
   <nav id="sidenav"></nav>
   <div class="grow"></div>
   <button class="nav" data-a="settings" style="background:none;border:0;width:100%;text-align:left"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Cài đặt &amp; sao lưu</button>
@@ -302,7 +326,7 @@ const parseMoney=v=>{let s=String(v??'').trim().toLowerCase().replace(/\s|đ|vnd
 const daysBetween=(a,b)=>Math.round((b-a)/864e5);
 const linkify=t=>esc(t).replace(/https:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>');
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
-const COLORS=['#cf3a2c','#2a6fdb','#b7791f','#23855a','#7a4fd0','#0f7c8a','#c2417a'];
+const COLORS=['#1e5395','#e07f1f','#309cb9','#23855a','#7a4fd0','#c2417a','#8a6d1d'];
 const TYPES={nghe:'Nghe',noi:'Nói',doc:'Đọc',viet:'Viết chữ Hán',nguphap:'Ngữ pháp'};
 const LEVELS=['HSK 1','HSK 2','HSK 3','HSK 4','HSK 5','HSK 6','Giao tiếp','Giáo trình Hán ngữ','Boya','Tiếng Trung thiếu nhi','Luyện thi TOCFL'];
 const ICON={
@@ -322,8 +346,8 @@ function seed(){
  const d3=addDays(t,-3);
  return {version:1,updatedAt:0,sample:true,
  classes:[
-  {id:c1,name:'HSK 1 – Tối 2-4-6',level:'HSK 1',link:'https://zoom.us/j/5550001111',status:'active',color:COLORS[0],note:'Giáo trình chuẩn HSK 1, đang học bài 6.',schedule:[{days:[1,3,5],start:'19:30',end:'21:00'}]},
-  {id:c2,name:'Giao tiếp cơ bản – Tối 3-5-7',level:'Giao tiếp',link:'https://meet.google.com/abc-defg-hij',status:'active',color:COLORS[1],note:'Tập trung phản xạ nói, chủ đề đời sống hằng ngày.',schedule:[{days:[2,4,6],start:'20:00',end:'21:30'}]}],
+  {id:c1,name:'HSK 1 – Tối 2-4-6',level:'HSK 1',link:'https://zoom.us/j/5550001111',status:'active',color:COLORS[0],note:'Giáo trình chuẩn HSK 1, đang học bài 6.',totalSessions:20,startDate:D(-25),schedule:[{days:[1,3,5],start:'19:30',end:'21:00'}]},
+  {id:c2,name:'Giao tiếp cơ bản – Tối 3-5-7',level:'Giao tiếp',link:'https://meet.google.com/abc-defg-hij',status:'active',color:COLORS[1],note:'Tập trung phản xạ nói, chủ đề đời sống hằng ngày.',totalSessions:24,startDate:D(-18),schedule:[{days:[2,4,6],start:'20:00',end:'21:30'}]}],
  students:[
   st('s1',c1,'Nguyễn Minh Anh','Zalo 0909 555 101','Phát âm tốt. Mục tiêu thi HSK 1 tháng 3/2027.',3200000,'sessions',20,D(-5),[[D(-8),3200000,'Chuyển khoản đủ khóa 20 buổi']]),
   st('s2',c1,'Trần Thu Hà','Zalo 0909 555 102','Cần luyện thêm thứ tự nét chữ Hán.',3200000,'sessions',20,D(2),[[D(-3),2700000,'Đã chuyển khoản đợt 1 ngày '+fmtDM(d3)+', còn thiếu 500k']]),
@@ -345,7 +369,7 @@ function sessionDates(c,base,from,to){const out=[];const days=new Set(c.schedule
 function migrate(d){
  if(!d||!Array.isArray(d.classes)||!Array.isArray(d.students))throw new Error('Sai định dạng');
  d.assignments=Array.isArray(d.assignments)?d.assignments:[];d.subs=d.subs&&typeof d.subs==='object'?d.subs:{};
- d.classes.forEach(c=>{c.schedule=Array.isArray(c.schedule)?c.schedule:[];c.color=c.color||COLORS[0];c.status=c.status||'active'});
+ d.classes.forEach(c=>{c.schedule=Array.isArray(c.schedule)?c.schedule:[];c.color=c.color||COLORS[0];c.status=c.status||'active';c.totalSessions=+c.totalSessions||0;c.startDate=c.startDate||'';c.held=c.held&&typeof c.held==='object'?c.held:{};if(d.sample&&!c._seeded&&c.startDate){sessionDates(c,pd(c.startDate),0,daysBetween(pd(c.startDate),today())-1).forEach(x=>c.schedule.forEach(g=>{if(g.days.includes(dow(pd(x))))c.held[x+' '+g.start]=1}));c._seeded=1}});
  d.assignments.forEach(a=>{a.files=Array.isArray(a.files)?a.files:[];if(a.published===undefined)a.published=true;if(a.session===undefined){const c=d.classes.find(x=>x.id===a.classId);a.session=c?(sessionDates(c,pd(a.created||a.due)||today(),-14,0).pop()||''):''}});
  d.students.forEach(s=>{s.fee=Object.assign({amount:0,cycleType:'sessions',sessions:20,due:'',cycle:1},s.fee||{});s.payments=Array.isArray(s.payments)?s.payments:[]});
  d.version=1;d.updatedAt=+d.updatedAt||0;return d;
@@ -364,6 +388,12 @@ const studentsOf=cid=>S.students.filter(s=>s.classId===cid).sort((a,b)=>a.name.l
 const active=()=>S.classes.filter(c=>c.status==='active');
 const slotsOf=c=>c.schedule.flatMap(g=>(g.days||[]).map(d=>({day:+d,start:g.start,end:g.end,s:mins(g.start),e:mins(g.end),c})));
 const allSlots=()=>active().flatMap(slotsOf);
+const sKey=(d,st)=>d+' '+st;
+const isHeld=(c,d,st)=>!!(c.held&&c.held[sKey(d,st)]);
+const heldN=c=>Object.keys(c.held||{}).length;
+function progText(c){const h=heldN(c),t=+c.totalSessions||0;return t?('Đã học '+h+'/'+t+' buổi · còn '+Math.max(0,t-h)+' buổi'):('Đã học '+h+' buổi')}
+const progBar=c=>{const t=+c.totalSessions||0;return t?'<div class="prog" style="margin-top:6px"><i style="width:'+Math.min(100,heldN(c)/t*100)+'%;background:var(--red)"></i></div>':''};
+const sessBtnData=(c,d,st)=>esc(c.id+'|'+d+'|'+st);
 const schedText=c=>c.schedule.length?c.schedule.map(g=>[...g.days].sort((a,b)=>a-b).map(d=>DS[d]).join(' · ')+', '+g.start+'–'+g.end).join('; '):'Chưa xếp lịch';
 const paidOf=s=>s.payments.filter(p=>(p.cycle||1)===(s.fee.cycle||1)).reduce((a,p)=>a+(+p.amount||0),0);
 const lastPay=s=>s.payments.reduce((m,p)=>!m||p.date>m?p.date:m,'');
@@ -398,31 +428,49 @@ const sampleNote=()=>S.sample?'<p class="sample">Đang hiển thị dữ liệu 
 
 /* ---------- Dashboard ---------- */
 function vDash(){
- const t=today(),td=dow(t),slots=allSlots(),act=active();
- const nStu=S.students.filter(s=>cls(s.classId)?.status==='active').length;
+ const t=today(),td=dow(t),slots=allSlots(),act=active(),T=ymd(t);
  const todayS=slots.filter(x=>x.day===td).sort((a,b)=>a.s-b.s);
- const pend=pendingTotal(),fa=feeAlerts();
+ const pend=pendingTotal();
  let next='';
  if(!todayS.length){for(let i=1;i<=7&&!next;i++){const d=addDays(t,i),ss=slots.filter(x=>x.day===dow(d)).sort((a,b)=>a.s-b.s);if(ss.length)next='Buổi tiếp theo: '+DN[dow(d)]+' '+fmtDM(d)+', '+ss[0].start+' · '+esc(ss[0].c.name)}}
  const nowM=new Date().getHours()*60+new Date().getMinutes();
- const sessRow=x=>{const live=x.s<=nowM&&nowM<x.e,done=x.e<=nowM;const u=safeUrl(x.c.link);return '<div class="sess" style="'+(done?'opacity:.55':'')+'"><div class="tm">'+x.start+'<small>đến '+x.end+'</small></div><div><div class="nm"><a href="#lop-hoc" data-a="openCls" data-id="'+x.c.id+'" style="text-decoration:none">'+esc(x.c.name)+'</a></div><div class="muted small">'+esc(x.c.level)+' · '+studentsOf(x.c.id).length+' học sinh'+(live?' · <b style="color:#ff8a7c">Đang diễn ra</b>':done?' · Đã xong':'')+'</div></div>'+(u?'<a class="btn '+(live?'pri':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener" style="'+(live?'':'background:#ffffff14;border-color:#ffffff30;color:#fff')+'">Vào lớp</a>':'<span></span>')+'</div>'};
+ const sessRow=x=>{const live=x.s<=nowM&&nowM<x.e,h=isHeld(x.c,T,x.start);const u=safeUrl(x.c.link);return '<div class="sess"><div class="tm">'+x.start+'<small>đến '+x.end+'</small></div><div><div class="nm">'+esc(x.c.name)+'</div><div class="small" style="color:#bcd0ea">'+esc(progText(x.c))+(live?' · <b style="color:#ffb66b">Đang diễn ra</b>':'')+'</div></div><div class="row" style="gap:6px">'+(u?'<a class="btn '+(live?'pri':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener" style="'+(live?'background:var(--or);border-color:var(--or)':'background:#ffffff14;border-color:#ffffff30;color:#fff')+'">Vào lớp</a>':'')+'<button class="btn" data-a="tick" data-id="'+sessBtnData(x.c,T,x.start)+'" style="'+(h?'background:#5fcf8d;border-color:#5fcf8d;color:#0b2a17':'background:#ffffff14;border-color:#ffffff30;color:#fff')+'">'+(h?'✓ Đã dạy':'Đánh dấu đã dạy')+'</button></div></div>'};
  const mon=monday(t);
- const week=[1,2,3,4,5,6,7].map(d=>{const day=addDays(mon,d-1),ss=slots.filter(x=>x.day===d).sort((a,b)=>a.s-b.s);if(!ss.length)return'';return '<div class="wk'+(day<t?' past':'')+'"><div class="d">'+DS[d]+(d===td?' · nay':'')+'<small>'+fmtDM(day)+'</small></div><div>'+ss.map(x=>'<div class="chip"><span class="sw" style="background:'+esc(x.c.color)+'"></span><b>'+x.start+'–'+x.end+'</b> '+esc(x.c.name)+'</div>').join('<br>')+'</div></div>'}).join('');
+ const week=[1,2,3,4,5,6,7].map(d=>{const day=addDays(mon,d-1),ds=ymd(day),ss=slots.filter(x=>x.day===d).sort((a,b)=>a.s-b.s);if(!ss.length)return'';return '<div class="wk'+(day<t?' past':'')+'"><div class="d">'+DS[d]+(d===td?' · nay':'')+'<small>'+fmtDM(day)+'</small></div><div>'+ss.map(x=>'<button class="li" style="border:0;padding:4px 0" data-a="sess" data-id="'+sessBtnData(x.c,ds,x.start)+'"><span class="chip"><span class="sw" style="background:'+esc(x.c.color)+'"></span><b>'+x.start+'–'+x.end+'</b> '+esc(x.c.name)+(isHeld(x.c,ds,x.start)?' <span class="ok-mark" style="color:var(--ok)">✓</span>':'')+'</span></button>').join('')+'</div></div>'}).join('');
  const pendTasks=S.assignments.filter(a=>cls(a.classId)?.status==='active'&&prog(a).sb>0);
  return head('Tổng quan',DN[td]+', '+fmtD(t))+
- '<div class="figs"><div class="fig"><b>'+act.length+'</b><span>Lớp đang dạy</span></div><div class="fig"><b>'+nStu+'</b><span>Học sinh</span></div><div class="fig"><b>'+slots.length+'</b><span>Buổi dạy mỗi tuần</span></div><div class="fig'+(pend?' hot':'')+'"><b>'+pend+'</b><span>Bài chờ chấm</span></div></div>'+
+ '<div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fig"><b>'+act.length+'</b><span>Lớp đang dạy</span></div><div class="fig" style="border-left:1px solid var(--line);padding-left:18px"><b>'+slots.length+'</b><span>Buổi dạy mỗi tuần</span></div><div class="fig'+(pend?' hot':'')+'" style="border-left:1px solid var(--line);padding-left:18px;border-top:0"><b>'+pend+'</b><span>Bài chờ chấm</span></div></div>'+
  '<div class="cols"><div>'+
- '<section class="today"><div class="phead"><h2>Lịch dạy hôm nay</h2><span class="muted small">'+todayS.length+' buổi</span></div>'+(todayS.length?todayS.map(sessRow).join(''):'<p class="muted" style="margin:6px 0 0">Hôm nay không có buổi dạy. '+(next||'Chưa có lịch nào trong tuần.')+'</p>')+'</section>'+
- '<section class="panel"><div class="phead"><h2>Tuần này</h2><a href="#lich-day">Xem lịch tuần</a></div>'+(week||'<div class="empty">Chưa có lớp nào có lịch.</div>')+'</section>'+
+ '<section class="today"><div class="phead"><h2>Lịch dạy hôm nay</h2><span class="small" style="color:#bcd0ea">'+todayS.length+' buổi</span></div>'+(todayS.length?todayS.map(sessRow).join(''):'<p style="margin:6px 0 0;color:#bcd0ea">Hôm nay không có buổi dạy. '+(next||'Chưa có lịch nào trong tuần.')+'</p>')+'</section>'+
+ '<section class="panel"><div class="phead"><h2>Tuần này</h2><a href="#lich-day">Xem lịch</a></div>'+(week||'<div class="empty">Chưa có lớp nào có lịch.</div>')+'</section>'+
  '</div><div>'+
- '<section class="panel"><div class="phead"><h2>Học phí cần nhắc</h2><a href="#hoc-phi">Tất cả</a></div>'+(fa.length?'<div class="list">'+fa.map(s=>{const st=feeSt(s),rem=s.fee.amount-paidOf(s);return '<button class="li" data-a="fee" data-id="'+s.id+'"><span class="t">'+esc(s.name)+'</span>'+pill(st)+'<span class="s">'+esc(cls(s.classId)?.name)+' · '+dueText(s)+' · còn thiếu '+money(rem)+'</span></button>'}).join('')+'</div>':'<div class="empty">Không có học sinh nào sắp đến hạn hoặc nợ học phí.</div>')+'</section>'+
  '<section class="panel"><div class="phead"><h2>Bài tập chờ chấm</h2><a href="#bai-tap">Tất cả</a></div>'+(pendTasks.length?'<div class="list">'+pendTasks.map(a=>{const p=prog(a);return '<button class="li" data-a="openTask" data-id="'+a.id+'"><span class="t">'+esc(a.title)+'</span><span class="pill p-warn">'+p.sb+' bài mới</span><span class="s">'+esc(cls(a.classId)?.name)+' · Đã chấm '+p.g+'/'+p.n+'</span></button>'}).join('')+'</div>':'<div class="empty">Đã chấm hết bài được nộp.</div>')+'</section>'+
+ '<section class="panel"><div class="phead"><h2>Tiến độ các lớp</h2><a href="#lop-hoc">Lớp học</a></div>'+(act.length?'<div class="list">'+act.map(c=>'<button class="li" data-a="openCls" data-id="'+c.id+'" style="grid-template-columns:minmax(0,1fr)"><span class="t">'+esc(c.name)+'</span><span class="s">'+esc(progText(c))+'</span>'+progBar(c)+'</button>').join('')+'</div>':'<div class="empty">Chưa có lớp đang dạy.</div>')+'</section>'+
  '</div></div>'+sampleNote();
 }
 
 /* ---------- Calendar ---------- */
+let calMode='week',calMonth=0;
+const modeSeg=()=>'<div class="filters"><div class="seg"><button class="'+(calMode==='week'?'on':'')+'" data-a="calMode" data-id="week">Tuần</button><button class="'+(calMode==='month'?'on':'')+'" data-a="calMode" data-id="month">Tháng</button></div><span class="muted small">Bấm vào một buổi để đánh dấu đã dạy.</span></div>';
+function vMonth(){
+ const t=today(),first=new Date(t.getFullYear(),t.getMonth()+calMonth,1),last=new Date(first.getFullYear(),first.getMonth()+1,0),start=monday(first),slots=allSlots();
+ const cells=[];for(let d=start;d<=last||dow(d)!==1;d=addDays(d,1)){cells.push(d);if(cells.length>42)break}
+ let held=0,total=0;
+ const html=cells.map(d=>{const ds=ymd(d),inM=d.getMonth()===first.getMonth(),ss=slots.filter(x=>x.day===dow(d)&&(!x.c.startDate||ds>=x.c.startDate)).sort((a,b)=>a.s-b.s);if(inM){total+=ss.length;held+=ss.filter(x=>isHeld(x.c,ds,x.start)).length}
+  return '<div class="md'+(inM?'':' out')+(+d===+t?' now':'')+'"><span class="dn">'+d.getDate()+'</span>'+ss.map(x=>{const h=isHeld(x.c,ds,x.start);return '<button class="mchip'+(h?' held':'')+'" style="background:'+esc(x.c.color)+'" data-a="sess" data-id="'+sessBtnData(x.c,ds,x.start)+'" title="'+esc(x.c.name)+'">'+(h?'✓ ':'')+x.start+' <span class="nm">'+esc(x.c.name)+'</span></button>'}).join('')+'</div>'}).join('');
+ return head('Lịch dạy','Tháng '+(first.getMonth()+1)+'/'+first.getFullYear()+' · '+total+' buổi · đã đánh dấu dạy '+held+' buổi','<button class="btn pri" data-a="newCls">+ Lớp mới</button>')+modeSeg()+
+ '<div class="calnav"><button class="btn sm" data-a="mo" data-id="-1" aria-label="Tháng trước">‹</button><button class="btn sm" data-a="mo" data-id="0">Tháng này</button><button class="btn sm" data-a="mo" data-id="1" aria-label="Tháng sau">›</button><b>Tháng '+(first.getMonth()+1)+', '+first.getFullYear()+'</b></div>'+
+ '<div class="mcal">'+[1,2,3,4,5,6,7].map(i=>'<div class="mh">'+DS[i]+'</div>').join('')+html+'</div>'+
+ '<div class="legend">'+active().map(c=>'<span class="chip"><span class="sw" style="background:'+esc(c.color)+'"></span>'+esc(c.name)+' · '+esc(progText(c))+'</span>').join('')+'</div>';
+}
+function sessModal(id){const [cid,d,st]=String(id).split('|'),c=cls(cid);if(!c)return;const g=c.schedule.find(x=>x.start===st),h=isHeld(c,d,st),u=safeUrl(c.link),fut=d>ymd(today());
+ modal(esc(c.name),'<p style="margin-top:-8px" class="muted">'+DN[dow(pd(d))]+', '+fmtD(d)+' · '+esc(st)+'–'+esc(g?g.end:'')+'</p><p>'+(h?'<span class="pill p-ok">Đã dạy</span>':'<span class="pill p-mute">Chưa đánh dấu</span>')+' <span class="muted small">'+esc(progText(c))+'</span></p>'+(fut&&!h?'<p class="muted small">Buổi này chưa diễn ra.</p>':'')+
+ '<div class="mfoot" style="justify-content:flex-start"><button class="btn '+(h?'':'pri')+'" data-a="tick" data-id="'+esc(id)+'">'+(h?'Bỏ đánh dấu đã dạy':'✓ Đánh dấu đã dạy')+'</button>'+(u?'<a class="btn" href="'+esc(u)+'" target="_blank" rel="noopener">Vào lớp online</a>':'')+'<button class="btn" data-a="openCls" data-id="'+esc(c.id)+'">Mở lớp</button></div>')}
+function toggleHeld(id){const [cid,d,st]=String(id).split('|'),c=cls(cid);if(!c)return;const k=sKey(d,st);if(c.held[k])delete c.held[k];else c.held[k]=1;persist();return c}
+
 function laneLayout(list){list.sort((a,b)=>a.s-b.s||a.e-b.e);const ends=[];list.forEach(x=>{let i=ends.findIndex(e=>e<=x.s);if(i<0){i=ends.length;ends.push(0)}ends[i]=x.e;x.lane=i});list.forEach(x=>{x.lanes=Math.max(...list.filter(y=>y.s<x.e&&x.s<y.e).map(y=>y.lane))+1})}
 function vCal(){
+ if(calMode==='month')return vMonth();
  const t=today(),mon=addDays(monday(t),calWeek*7),sun=addDays(mon,6),slots=allSlots(),cf=conflicts(slots);
  const cfSet=new Set();cf.forEach(([a,b])=>{cfSet.add(a);cfSet.add(b)});
  let lo=18*60,hi=22*60;if(slots.length){lo=Math.min(...slots.map(x=>x.s));hi=Math.max(...slots.map(x=>x.e))}
@@ -432,12 +480,12 @@ function vCal(){
  for(let d=1;d<=7;d++){const day=addDays(mon,d-1),isT=+day===+t;grid+='<div class="hd'+(isT?' now':'')+'">'+DS[d]+'<small>'+fmtDM(day)+'</small></div>'}
  grid+='<div class="tc" style="height:'+H+'px">';for(let h=h0+1;h<h1;h++)grid+='<span class="hl" style="top:'+((h-h0)*60)+'px">'+pad(h)+':00</span>';grid+='</div>';
  for(let d=1;d<=7;d++){const day=addDays(mon,d-1),isT=+day===+t,ds=slots.filter(x=>x.day===d);laneLayout(ds);
-  grid+='<div class="col'+(isT?' now':'')+'" style="height:'+H+'px">'+ds.map(x=>{const w=100/x.lanes;return '<button class="blk'+(cfSet.has(x)?' cf':'')+'" data-a="openCls" data-id="'+x.c.id+'" style="top:'+(x.s-h0*60)+'px;height:'+Math.max(26,x.e-x.s)+'px;left:calc('+(x.lane*w)+'% + 3px);width:calc('+w+'% - 6px);background:'+esc(x.c.color)+'"><b>'+esc(x.c.name)+'</b>'+x.start+'–'+x.end+'</button>'}).join('')+(isT&&nowM>=h0*60&&nowM<=h1*60?'<div class="nowl" style="top:'+(nowM-h0*60)+'px"></div>':'')+'</div>'}
- const agenda=[1,2,3,4,5,6,7].map(d=>{const day=addDays(mon,d-1),ss=slots.filter(x=>x.day===d).sort((a,b)=>a.s-b.s),isT=+day===+t;return '<div class="wk'+(day<t?' past':'')+'"><div class="d" style="'+(isT?'color:var(--red)':'')+'">'+DS[d]+'<small>'+fmtDM(day)+'</small></div><div>'+(ss.length?ss.map(x=>'<button class="li" style="border:0;padding:4px 0" data-a="openCls" data-id="'+x.c.id+'"><span class="chip"><span class="sw" style="background:'+esc(x.c.color)+'"></span><b>'+x.start+'–'+x.end+'</b> '+esc(x.c.name)+(cfSet.has(x)?' <span class="pill p-bad">Trùng</span>':'')+'</span></button>').join(''):'<span class="muted small">Nghỉ</span>')+'</div></div>'}).join('');
+  grid+='<div class="col'+(isT?' now':'')+'" style="height:'+H+'px">'+ds.map(x=>{const w=100/x.lanes;return '<button class="blk'+(cfSet.has(x)?' cf':'')+(isHeld(x.c,ymd(day),x.start)?' held':'')+'" data-a="sess" data-id="'+sessBtnData(x.c,ymd(day),x.start)+'" style="top:'+(x.s-h0*60)+'px;height:'+Math.max(26,x.e-x.s)+'px;left:calc('+(x.lane*w)+'% + 3px);width:calc('+w+'% - 6px);background:'+esc(x.c.color)+'"><b>'+esc(x.c.name)+'</b>'+x.start+'–'+x.end+(isHeld(x.c,ymd(day),x.start)?' · ✓ Đã dạy':'')+'</button>'}).join('')+(isT&&nowM>=h0*60&&nowM<=h1*60?'<div class="nowl" style="top:'+(nowM-h0*60)+'px"></div>':'')+'</div>'}
+ const agenda=[1,2,3,4,5,6,7].map(d=>{const day=addDays(mon,d-1),ss=slots.filter(x=>x.day===d).sort((a,b)=>a.s-b.s),isT=+day===+t;return '<div class="wk'+(day<t?' past':'')+'"><div class="d" style="'+(isT?'color:var(--red)':'')+'">'+DS[d]+'<small>'+fmtDM(day)+'</small></div><div>'+(ss.length?ss.map(x=>'<button class="li" style="border:0;padding:4px 0" data-a="sess" data-id="'+sessBtnData(x.c,ymd(day),x.start)+'"><span class="chip"><span class="sw" style="background:'+esc(x.c.color)+'"></span><b>'+x.start+'–'+x.end+'</b> '+esc(x.c.name)+(isHeld(x.c,ymd(day),x.start)?' <span style="color:var(--ok);font-weight:700">✓</span>':'')+(cfSet.has(x)?' <span class="pill p-bad">Trùng</span>':'')+'</span></button>').join(''):'<span class="muted small">Nghỉ</span>')+'</div></div>'}).join('');
  const cfHtml=cf.length?'<div class="warnbox">Có '+cf.length+' chỗ trùng lịch: '+cf.map(([a,b])=>DN[a.day]+' – '+esc(a.c.name)+' ('+a.start+'–'+a.end+') và '+esc(b.c.name)+' ('+b.start+'–'+b.end+')').join('; ')+'</div>':(slots.length?'<div class="okbox">Không có buổi nào trùng lịch.</div>':'');
  const hours=slots.reduce((n,x)=>n+(x.e-x.s),0)/60;
  return head('Lịch dạy',slots.length+' buổi · '+(Math.round(hours*10)/10).toString().replace('.',',')+' giờ dạy mỗi tuần','<button class="btn pri" data-a="newCls">+ Lớp mới</button>')+
- '<div class="calnav"><button class="btn sm" data-a="wk" data-id="-1" aria-label="Tuần trước">‹</button><button class="btn sm" data-a="wk" data-id="0">Tuần này</button><button class="btn sm" data-a="wk" data-id="1" aria-label="Tuần sau">›</button><b>'+fmtDM(mon)+' – '+fmtD(sun)+'</b></div>'+cfHtml+
+ modeSeg()+'<div class="calnav"><button class="btn sm" data-a="wk" data-id="-1" aria-label="Tuần trước">‹</button><button class="btn sm" data-a="wk" data-id="0">Tuần này</button><button class="btn sm" data-a="wk" data-id="1" aria-label="Tuần sau">›</button><b>'+fmtDM(mon)+' – '+fmtD(sun)+'</b></div>'+cfHtml+
  '<div class="cal">'+grid+'</div><div class="agenda">'+agenda+'</div>'+
  '<div class="legend">'+active().map(c=>'<span class="chip"><span class="sw" style="background:'+esc(c.color)+'"></span>'+esc(c.name)+'</span>').join('')+'</div>';
 }
@@ -450,28 +498,39 @@ function vClasses(){
  const segB=(k,l)=>'<button class="'+(filt.cls===k?'on':'')+'" data-a="fcls" data-id="'+k+'">'+l+'</button>';
  return head('Lớp học',S.classes.filter(c=>c.status==='active').length+' lớp đang dạy · '+S.classes.filter(c=>c.status==='ended').length+' lớp đã kết thúc','<button class="btn pri" data-a="newCls">+ Lớp mới</button>')+
  '<div class="filters"><div class="seg">'+segB('active','Đang dạy')+segB('ended','Đã kết thúc')+segB('all','Tất cả')+'</div><input type="search" id="qcls" placeholder="Tìm lớp…" value="'+esc(filt.q)+'" aria-label="Tìm lớp"></div>'+
- (list.length?'<div class="cards">'+list.map(c=>{const ss=studentsOf(c.id),paid=ss.filter(s=>feeSt(s).k==='ok').length,u=safeUrl(c.link);return '<div class="card'+(c.status==='ended'?' ended':'')+'" data-a="openCls" data-id="'+c.id+'" tabindex="0" role="button"><span class="band" style="background:'+esc(c.color)+'"></span><div class="top2"><h3>'+esc(c.name)+'</h3>'+(c.status==='active'?'<span class="pill p-ok">Đang dạy</span>':'<span class="pill p-mute">Đã kết thúc</span>')+'</div><div class="row"><span class="tag">'+esc(c.level||'—')+'</span></div><div class="meta">'+esc(schedText(c))+'</div><div class="meta">'+ss.length+' học sinh · Học phí đủ '+paid+'/'+ss.length+'</div>'+(u?'<div><a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener">Vào phòng học</a></div>':'')+'</div>'}).join('')+'</div>':'<div class="empty">Không có lớp nào ở mục này. <button class="btn sm" data-a="newCls">Tạo lớp mới</button></div>')+sampleNote();
+ (list.length?'<div class="cards">'+list.map(c=>{const ss=studentsOf(c.id),paid=ss.filter(s=>feeSt(s).k==='ok').length,u=safeUrl(c.link);return '<div class="card'+(c.status==='ended'?' ended':'')+'" data-a="openCls" data-id="'+c.id+'" tabindex="0" role="button"><span class="band" style="background:'+esc(c.color)+'"></span><div class="top2"><h3>'+esc(c.name)+'</h3>'+(c.status==='active'?'<span class="pill p-ok">Đang dạy</span>':'<span class="pill p-mute">Đã kết thúc</span>')+'</div><div class="row"><span class="tag">'+esc(c.level||'—')+'</span></div><div class="meta">'+esc(schedText(c))+'</div><div class="meta">'+ss.length+' học sinh · '+esc(progText(c))+progBar(c)+'</div>'+(u?'<div><a class="btn sm" href="'+esc(u)+'" target="_blank" rel="noopener">Vào phòng học</a></div>':'')+'</div>'}).join('')+'</div>':'<div class="empty">Không có lớp nào ở mục này. <button class="btn sm" data-a="newCls">Tạo lớp mới</button></div>')+sampleNote();
 }
+function sessSection(c){const t=today(),from=c.startDate?pd(c.startDate):addDays(t,-28),list=sessionDates(c,from,0,daysBetween(from,t)+14);
+ const items=list.flatMap(d=>c.schedule.filter(g=>g.days.includes(dow(pd(d)))).map(g=>({d,st:g.start})));
+ const show=items.slice(-24);
+ return '<section class="panel"><div class="phead"><h2>Buổi học</h2><span class="muted small">'+esc(progText(c))+'</span></div><p class="muted small" style="margin-top:-4px">Tick vào buổi đã dạy. '+(c.startDate?'Tính từ ngày bắt đầu '+fmtD(c.startDate)+'.':'Đặt ngày bắt đầu và tổng số buổi trong “Sửa lớp” để tính số buổi còn lại.')+'</p>'+(show.length?'<div class="sesslist">'+show.map(x=>{const h=isHeld(c,x.d,x.st),fut=x.d>ymd(t);return '<button class="sbtn'+(h?' on':'')+(fut?' future':'')+'" data-a="tick" data-id="'+sessBtnData(c,x.d,x.st)+'" aria-pressed="'+h+'"><span class="bx">'+(h?'✓':'')+'</span><span>'+DS[dow(pd(x.d))]+' '+fmtDM(pd(x.d))+'<br><span class="muted">'+esc(x.st)+'</span></span></button>'}).join('')+'</div>':'<div class="empty">Lớp chưa có lịch học.</div>')+'</section>'}
 function vClassDetail(c){
  const ss=studentsOf(c.id),u=safeUrl(c.link),tasks=S.assignments.filter(a=>a.classId===c.id).sort((a,b)=>(b.session||'').localeCompare(a.session||'')||(b.due||'').localeCompare(a.due||''));
  const groups=[...new Set(tasks.map(t=>t.session||''))];
  return '<button class="back" data-a="backCls">‹ Tất cả lớp</button>'+head(c.name,'<span class="tag">'+esc(c.level||'—')+'</span> '+(c.status==='active'?'<span class="pill p-ok">Đang dạy</span>':'<span class="pill p-mute">Đã kết thúc</span>'),'<button class="btn" data-a="editCls" data-id="'+c.id+'">Sửa lớp</button><button class="btn" data-a="toggleCls" data-id="'+c.id+'">'+(c.status==='active'?'Kết thúc lớp':'Mở lại lớp')+'</button><button class="btn danger" data-a="delCls" data-id="'+c.id+'">Xóa</button>')+
- '<dl class="info"><div><dt>Lịch học</dt><dd>'+esc(schedText(c))+'</dd></div><div><dt>Phòng học online</dt><dd>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>':esc(c.link||'Chưa có link'))+'</dd></div><div><dt>Ghi chú</dt><dd>'+esc(c.note||'—')+'</dd></div></dl>'+
+ '<dl class="info"><div><dt>Lịch học</dt><dd>'+esc(schedText(c))+'</dd></div><div><dt>Số buổi</dt><dd>'+esc(progText(c))+progBar(c)+'</dd></div><div><dt>Phòng học online</dt><dd>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(u)+'</a>':esc(c.link||'Chưa có link'))+'</dd></div><div><dt>Ghi chú</dt><dd>'+esc(c.note||'—')+'</dd></div></dl>'+
  '<section class="panel"><div class="phead"><h2>Học sinh ('+ss.length+')</h2><div class="row">'+(portalOn?'<button class="btn sm" data-a="guide" data-id="'+c.id+'">Hướng dẫn học sinh vào app</button>':'')+'<button class="btn sm pri" data-a="newStu" data-id="'+c.id+'">+ Thêm học sinh</button></div></div>'+
  (ss.length?'<div class="scroll"><table class="tbl stack"><thead><tr><th>Họ tên</th><th>Liên hệ</th><th>Học lực / mục tiêu</th><th>Học phí</th>'+(portalOn?'<th>Mã vào app</th>':'')+'<th></th></tr></thead><tbody>'+ss.map(s=>'<tr><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.contact||'—')+'</td><td>'+esc(s.note||'—')+'</td><td><button class="btn sm ghost" style="padding:0" data-a="fee" data-id="'+s.id+'">'+pill(feeSt(s))+'</button></td>'+(portalOn?'<td><span class="code">'+esc(joinCode(c,s))+'</span><div class="small" style="color:'+(linkedUid(s.id)?'var(--ok)':'var(--mute)')+'">'+(linkedUid(s.id)?'Đã vào app':'Chưa vào app')+'</div></td>':'')+'<td class="r"><div class="row" style="justify-content:flex-end;gap:4px"><button class="btn sm ghost" data-a="editStu" data-id="'+s.id+'">Sửa</button><button class="btn sm ghost danger" data-a="delStu" data-id="'+s.id+'">Xóa</button></div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Lớp chưa có học sinh.</div>')+'</section>'+
- '<section class="panel"><div class="phead"><h2>Bài tập của lớp</h2><button class="btn sm" data-a="newTask" data-id="'+c.id+'">+ Giao bài</button></div>'+(tasks.length?groups.map(g=>'<div class="sessh">'+esc(sessLabel(g))+'</div>'+tasks.filter(t=>(t.session||'')===g).map(taskCard).join('')).join(''):'<div class="empty">Chưa giao bài nào.</div>')+'</section>';
+ sessSection(c)+'<section class="panel"><div class="phead"><h2>Bài tập của lớp</h2><button class="btn sm" data-a="newTask" data-id="'+c.id+'">+ Giao bài</button></div>'+(tasks.length?groups.map(g=>'<div class="sessh">'+esc(sessLabel(g))+'</div>'+tasks.filter(t=>(t.session||'')===g).map(taskCard).join('')).join(''):'<div class="empty">Chưa giao bài nào.</div>')+'</section>';
 }
 
 /* ---------- Fees ---------- */
+function feeSum(ss){const tot=ss.reduce((n,s)=>n+(+s.fee.amount||0),0),got=ss.reduce((n,s)=>n+Math.min(paidOf(s),+s.fee.amount||0),0);return{tot,got,rem:tot-got,ok:ss.filter(s=>feeSt(s).k==='ok').length,warn:ss.filter(s=>feeSt(s).k==='warn').length,bad:ss.filter(s=>feeSt(s).k==='bad').length}}
 function vFees(){
- const q=filt.q.toLowerCase(),inAct=S.students.filter(s=>cls(s.classId)?.status==='active');
- const tot=inAct.reduce((n,s)=>n+(+s.fee.amount||0),0),got=inAct.reduce((n,s)=>n+Math.min(paidOf(s),+s.fee.amount||0),0),late=inAct.filter(s=>feeSt(s).t==='Quá hạn').length;
- const list=S.students.filter(s=>{const st=feeSt(s);return (!filt.feeCls||s.classId===filt.feeCls)&&(filt.fee==='all'||st.k===filt.fee)&&(!q||(s.name+' '+(s.contact||'')).toLowerCase().includes(q))}).sort((a,b)=>({bad:0,warn:1,ok:2}[feeSt(a).k]-{bad:0,warn:1,ok:2}[feeSt(b).k])||(a.fee.due||'').localeCompare(b.fee.due||''));
+ if(filt.feeCls&&cls(filt.feeCls))return vFeeClass(cls(filt.feeCls));
+ const list=S.classes.filter(c=>c.status==='active').concat(S.classes.filter(c=>c.status!=='active'));
+ const all=feeSum(S.students.filter(s=>cls(s.classId)?.status==='active'));
+ return head('Học phí','Chọn một lớp để xem học sinh và số tiền đã đóng')+
+ '<div class="figs money" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fig"><b>'+money(all.tot)+'</b><span>Phải thu kỳ này</span></div><div class="fig" style="border-left:1px solid var(--line);padding-left:18px"><b style="color:var(--ok)">'+money(all.got)+'</b><span>Đã thu</span></div><div class="fig hot" style="border-left:1px solid var(--line);padding-left:18px;border-top:0"><b>'+money(all.rem)+'</b><span>Còn thiếu</span></div></div>'+
+ (list.length?'<div class="feecards">'+list.map(c=>{const ss=studentsOf(c.id),f=feeSum(ss);return '<div class="card'+(c.status==='ended'?' ended':'')+'" data-a="feeCls" data-id="'+c.id+'" tabindex="0" role="button"><span class="band" style="background:'+esc(c.color)+'"></span><div class="top2"><h3>'+esc(c.name)+'</h3><span class="muted small">'+ss.length+' học sinh</span></div><div class="prog"><i style="width:'+(f.tot?f.got/f.tot*100:0)+'%"></i></div><div class="fsum"><div><span>Đã thu</span><b style="color:var(--ok)">'+money(f.got)+'</b></div><div><span>Còn thiếu</span><b style="color:'+(f.rem?'var(--bad)':'var(--ok)')+'">'+money(f.rem)+'</b></div><div><span>Phải thu</span><b>'+money(f.tot)+'</b></div></div><div class="row" style="gap:6px">'+(f.ok?'<span class="pill p-ok">'+f.ok+' đã đóng</span>':'')+(f.warn?'<span class="pill p-warn">'+f.warn+' một phần</span>':'')+(f.bad?'<span class="pill p-bad">'+f.bad+' chưa đóng</span>':'')+'</div></div>'}).join('')+'</div>':'<div class="empty">Chưa có lớp nào.</div>')+sampleNote();
+}
+function vFeeClass(c){
+ const ss=studentsOf(c.id).filter(s=>filt.fee==='all'||feeSt(s).k===filt.fee).sort((a,b)=>({bad:0,warn:1,ok:2}[feeSt(a).k]-{bad:0,warn:1,ok:2}[feeSt(b).k])||a.name.localeCompare(b.name,'vi')),f=feeSum(studentsOf(c.id));
  const segB=(k,l)=>'<button class="'+(filt.fee===k?'on':'')+'" data-a="ffee" data-id="'+k+'">'+l+'</button>';
- return head('Học phí','Kỳ học phí hiện tại của các lớp đang dạy')+
- '<div class="figs"><div class="fig"><b>'+money(tot).replace(' đ','')+'</b><span>Phải thu (đ)</span></div><div class="fig"><b style="color:var(--ok)">'+money(got).replace(' đ','')+'</b><span>Đã thu (đ)</span></div><div class="fig hot"><b>'+money(tot-got).replace(' đ','')+'</b><span>Còn thiếu (đ)</span></div><div class="fig"><b>'+late+'</b><span>Học sinh quá hạn</span></div></div>'+
- '<div class="filters"><div class="seg">'+segB('all','Tất cả')+segB('ok','Đã đóng')+segB('warn','Một phần')+segB('bad','Chưa đóng / quá hạn')+'</div><select id="fcls" aria-label="Lọc theo lớp"><option value="">Tất cả lớp</option>'+S.classes.map(c=>'<option value="'+c.id+'"'+(filt.feeCls===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select><input type="search" id="qfee" placeholder="Tìm học sinh…" value="'+esc(filt.q)+'" aria-label="Tìm học sinh"></div>'+
- (list.length?'<div class="scroll"><table class="tbl stack"><thead><tr><th>Học sinh</th><th>Học phí</th><th class="r">Đã đóng</th><th>Lần đóng gần nhất</th><th>Hạn đóng</th><th>Trạng thái</th></tr></thead><tbody>'+list.map(s=>{const lp=s.payments.filter(p=>p.date===lastPay(s)).slice(-1)[0];return '<tr class="click" data-a="fee" data-id="'+s.id+'"><td><b>'+esc(s.name)+'</b><div class="muted small">'+esc(cls(s.classId)?.name||'')+'</div></td><td>'+money(s.fee.amount)+'<div class="muted small">'+esc(cycleText(s.fee))+'</div></td><td class="r">'+money(paidOf(s))+'</td><td>'+(lp?fmtD(lp.date)+(lp.note?'<div class="muted small">'+esc(lp.note)+'</div>':''):'—')+'</td><td>'+fmtD(s.fee.due)+'</td><td>'+pill(feeSt(s))+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">Không có học sinh nào khớp bộ lọc.</div>')+sampleNote();
+ return '<button class="back" data-a="feeBack">‹ Tất cả lớp</button>'+head('Học phí · '+c.name,esc(schedText(c)))+
+ '<div class="figs money" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fig"><b>'+money(f.tot)+'</b><span>Phải thu</span></div><div class="fig" style="border-left:1px solid var(--line);padding-left:18px"><b style="color:var(--ok)">'+money(f.got)+'</b><span>Đã thu</span></div><div class="fig hot" style="border-left:1px solid var(--line);padding-left:18px;border-top:0"><b>'+money(f.rem)+'</b><span>Còn thiếu</span></div></div>'+
+ '<div class="filters"><div class="seg">'+segB('all','Tất cả')+segB('ok','Đã đóng')+segB('warn','Một phần')+segB('bad','Chưa đóng')+'</div></div>'+
+ (ss.length?'<div class="scroll"><table class="tbl stack"><thead><tr><th>Học sinh</th><th class="r">Học phí</th><th class="r">Đã đóng</th><th class="r">Còn thiếu</th><th>Hạn đóng</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+ss.map(s=>{const p=paidOf(s),rem=Math.max(0,s.fee.amount-p),lp=s.payments.filter(x=>x.date===lastPay(s)).slice(-1)[0];return '<tr class="click" data-a="fee" data-id="'+s.id+'"><td><b>'+esc(s.name)+'</b>'+(lp&&lp.note?'<div class="muted small">'+esc(lp.note)+'</div>':'')+'</td><td class="r">'+money(s.fee.amount)+'<div class="muted small">'+esc(cycleText(s.fee))+'</div></td><td class="r" style="color:var(--ok);font-weight:600">'+money(p)+'</td><td class="r" style="font-weight:600;color:'+(rem?'var(--bad)':'var(--mute)')+'">'+money(rem)+'</td><td>'+fmtD(s.fee.due)+'</td><td>'+pill(feeSt(s))+'</td><td class="r"><span class="btn sm">Ghi nhận</span></td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">Không có học sinh nào ở mục này.</div>');
 }
 
 /* ---------- Assignments ---------- */
@@ -518,6 +577,7 @@ function clsForm(c){
  field('Link phòng học online','<input type="url" name="link" id="cLink" value="'+esc(e.link)+'" placeholder="https://zoom.us/… hoặc Google Meet, ClassIn">',true)+
  '<div class="f full"><span>Lịch học hằng tuần</span><div id="sgs">'+(e.schedule.length?e.schedule:[null]).map(sgRow).join('')+'</div><button type="button" class="btn sm" data-a="addSg">+ Thêm khung giờ khác</button><small>Chọn các thứ học chung một khung giờ. Nếu có buổi học giờ khác, thêm khung giờ mới.</small></div>'+
  '<div class="f full"><span>Màu trên lịch</span><div class="colors">'+COLORS.map(col=>'<label><input type="radio" name="color" value="'+col+'"'+(e.color===col?' checked':'')+' aria-label="Màu '+col+'"><span style="background:'+col+'"></span></label>').join('')+'</div></div>'+
+ field('Ngày bắt đầu khóa','<input type="date" name="startDate" id="cStart" value="'+esc(e.startDate||'')+'">')+field('Tổng số buổi của khóa','<input type="number" min="0" name="totalSessions" id="cTotal" value="'+esc(e.totalSessions||'')+'" placeholder="VD: 20">')+
  field('Ghi chú lớp','<textarea name="note" id="cNote" rows="2">'+esc(e.note)+'</textarea>',true)+
  '</div><div id="ferr"></div><div class="mfoot"><button type="button" class="btn" data-a="close">Hủy</button><button class="btn pri">Lưu lớp</button></div></form>',true);
 }
@@ -624,7 +684,7 @@ const teacherAssets={async upload(f){const im=/^image\//.test(f.type);let data;i
 const studentAssets={async upload(f){if(!/^image\//.test(f.type))throw new Error('Chỉ đính kèm được ảnh. Video bài nói, hãy tải lên Google Drive hoặc YouTube rồi dán link vào bài làm.');if(ansFiles.length>=3)throw new Error('Mỗi bài nộp tối đa 3 ảnh.');const data=await shrink(f,1600,250*1024);return{id:uid(),url:data,contentType:'image/jpeg',sizeBytes:Math.round(data.length*.75)}}};
 async function openFile(id,name){try{toast('Đang mở tệp…');const sn=await db.doc('files/'+id).get();if(!sn.exists){toast('Không tìm thấy tệp');return}const d=sn.data();const a=document.createElement('a');a.href=d.data;a.download=d.name||name||'tai-lieu';document.body.appendChild(a);a.click();a.remove();$('#toast').hidden=true}catch(e){toast('Chưa mở được tệp, thử lại sau')}}
 async function teacherLogin(){try{await FBX.auth.signInWithPopup(FBX.au,new FBX.auth.GoogleAuthProvider())}catch(e){const m=$('#lErr');if(m)m.textContent='Chưa đăng nhập được ('+((e&&e.code)||'lỗi không rõ')+'). Kiểm tra trình duyệt có chặn cửa sổ bật lên không.'}}
-function vLogin(msg){document.body.classList.add('stu');$('#view').innerHTML='<div class="join"><div class="seal" style="margin:0 auto 18px;width:60px;height:60px;font-size:32px">中</div><h1>Sổ lớp tiếng Trung</h1><p class="muted">Giáo viên đăng nhập bằng tài khoản Google để quản lý lớp.</p><button class="btn pri" style="width:100%" data-a="tLogin">Đăng nhập bằng Google</button><p class="formerr" id="lErr">'+esc(msg||'')+'</p><p class="muted small" style="margin-top:28px">Bạn là học sinh? <a href="?hs=1">Vào lớp bằng mã</a></p></div>'}
+function vLogin(msg){document.body.classList.add('stu');$('#view').innerHTML='<div class="join"><img class="logo big" src="logo.jpg" alt="Chill Chinese"><h1>Chill Chinese</h1><p class="muted">Giáo viên đăng nhập bằng tài khoản Google để quản lý lớp.</p><button class="btn pri" style="width:100%" data-a="tLogin">Đăng nhập bằng Google</button><p class="formerr" id="lErr">'+esc(msg||'')+'</p><p class="muted small" style="margin-top:28px">Bạn là học sinh? <a href="?hs=1">Vào lớp bằng mã</a></p></div>'}
 async function startTeacher(user){
  const sn=await db.doc('config/teacher').get();
  if(!sn.exists){if(sn.metadata.fromCache){vLogin('Chưa kết nối được Firebase. Kiểm tra mạng rồi tải lại trang.');return}await db.doc('config/teacher').set({uid:user.uid,at:Date.now()})}
@@ -672,7 +732,7 @@ async function startStudent(){
  if(!p){try{const sn=await db.doc('joins/'+ME).get();if(sn.exists)p=sn.data()}catch(e){}}
  if(p&&p.key&&p.h)enterPortal(p);else vJoin('');
 }
-function vJoin(msg){$('#view').innerHTML='<div class="join"><div class="seal" style="margin:0 auto 18px;width:60px;height:60px;font-size:32px">中</div><h1>Vào lớp tiếng Trung</h1><p class="muted">Nhập mã giáo viên gửi cho bạn, dạng ABC123-XY7Z9KQ4.</p><form id="fJoin"><input type="text" id="jCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-label="Mã vào lớp"><button class="btn pri" style="width:100%;margin-top:12px">Vào lớp</button></form><p class="formerr" id="jErr">'+esc(msg)+'</p></div>'}
+function vJoin(msg){$('#view').innerHTML='<div class="join"><img class="logo big" src="logo.jpg" alt="Chill Chinese"><h1>Vào lớp tiếng Trung</h1><p class="muted">Nhập mã giáo viên gửi cho bạn, dạng ABC123-XY7Z9KQ4.</p><form id="fJoin"><input type="text" id="jCode" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-label="Mã vào lớp"><button class="btn pri" style="width:100%;margin-top:12px">Vào lớp</button></form><p class="formerr" id="jErr">'+esc(msg)+'</p></div>'}
 async function doJoin(raw){
  const err=t=>{const e=$('#jErr');if(e)e.textContent=t};const code=String(raw||'').toUpperCase().replace(/\s/g,'');const [key,cd]=code.split('-');
  if(!key||!cd||!/^[A-Z0-9]+$/.test(key)||!/^[A-Z0-9]+$/.test(cd)){err('Mã chưa đúng dạng. Mã có dấu gạch ngang ở giữa, ví dụ ABC123-XY7Z9KQ4.');return}
@@ -750,6 +810,9 @@ const A={
  openStu:id=>{stuSel=id;const m=MYSUB&&MYSUB.answers&&MYSUB.answers[id];ansFiles=(m&&Array.isArray(m.files)?m.files:[]).slice();renderStu();window.scrollTo(0,0)},
  stuBack:()=>{stuSel=null;renderStu()},stuSubmit:id=>stuSubmit(id),
  stuReset:()=>{try{localStorage.removeItem('lopTT.student')}catch(e){}PROF=null;PORTAL=null;stuSel=null;vJoin('')},
+ sess:id=>sessModal(id),tick:id=>{const c=toggleHeld(id);if(!c)return;const open=!$('#ov').hidden;softRender();if(open)sessModal(id);else render();toast(progText(c))},
+ calMode:k=>{calMode=k;render()},mo:k=>{calMonth=k==='0'?0:calMonth+(+k);render()},
+ feeCls:id=>{filt.feeCls=id;filt.fee='all';render();window.scrollTo(0,0)},feeBack:()=>{filt.feeCls='';render()},
  fcls:k=>{filt.cls=k;render()},ffee:k=>{filt.fee=k;render()},ftask:k=>{filt.taskSt=k;render()},
  wk:k=>{calWeek=k==='0'?0:calWeek+(+k);render()},
  export:doExport,
@@ -759,7 +822,7 @@ const A={
  wipe:()=>ask('Xóa <b>toàn bộ</b> lớp, học sinh, học phí và bài tập? Nên xuất file JSON trước.','Xóa toàn bộ',()=>{snap();S={version:1,updatedAt:0,classes:[],students:[],assignments:[],subs:{}};persist();sel={cls:null,task:null};render();toast('Đã xóa toàn bộ dữ liệu',true)})
 };
 document.addEventListener('click',e=>{
- const nav=e.target.closest('[data-nav]');if(nav){sel={cls:null,task:null};filt.q='';if(location.hash==='#'+nav.dataset.nav){e.preventDefault();view=nav.dataset.nav;render()}return}
+ const nav=e.target.closest('[data-nav]');if(nav){sel={cls:null,task:null};filt.q='';filt.feeCls='';if(location.hash==='#'+nav.dataset.nav){e.preventDefault();view=nav.dataset.nav;render()}return}
  if(e.target.closest('a[href^="https"]'))return;
  const b=e.target.closest('[data-a]');if(!b)return;
  if(b.tagName==='A')e.preventDefault();
@@ -798,9 +861,9 @@ document.addEventListener('submit',e=>{
  if(f.id==='fCls'){
   const groups=[...f.querySelectorAll('.sg')].map(r=>({days:[...r.querySelectorAll('input[type=checkbox]:checked')].map(x=>+x.value),start:r.querySelector('.ts').value,end:r.querySelector('.te').value})).filter(g=>g.days.length);
   if(groups.some(g=>!g.start||!g.end||mins(g.end)<=mins(g.start))){$('#ferr').innerHTML='<p class="formerr">Giờ kết thúc phải sau giờ bắt đầu.</p>';return}
-  const data={name:v('name'),level:v('level'),link:v('link'),status:v('status'),color:f.querySelector('input[name=color]:checked')?.value||COLORS[0],note:v('note'),schedule:groups};
+  const data={name:v('name'),level:v('level'),link:v('link'),status:v('status'),color:f.querySelector('input[name=color]:checked')?.value||COLORS[0],note:v('note'),schedule:groups,startDate:v('startDate'),totalSessions:+v('totalSessions')||0};
   if(data.status==='active'&&!f.dataset.force){const mine=slotsOf(Object.assign({},data,{name:data.name})),others=active().filter(c=>c.id!==id).flatMap(slotsOf),hit=[];mine.forEach(a=>others.forEach(b=>{if(a.day===b.day&&a.s<b.e&&b.s<a.e)hit.push(DN[a.day]+' '+b.start+'–'+b.end+' ('+esc(b.c.name)+')')}));if(hit.length){f.dataset.force='1';$('#ferr').innerHTML='<p class="formerr">Trùng lịch với: '+hit.join(', ')+'. Bấm “Lưu lớp” lần nữa nếu vẫn muốn lưu.</p>';return}}
-  snap();let c=id&&cls(id);if(c)Object.assign(c,data);else{c=Object.assign({id:uid()},data);S.classes.push(c)}
+  snap();let c=id&&cls(id);if(c)Object.assign(c,data);else{c=Object.assign({id:uid(),held:{}},data);S.classes.push(c)}
   persist();closeModal();go('lop-hoc',{cls:c.id});toast(id?'Đã lưu thay đổi':'Đã tạo lớp mới',!id?false:true);return}
  if(f.id==='fStu'){
   snap();let s=id&&stu(id);const base={name:v('name'),classId:v('classId'),contact:v('contact'),note:v('note')};
