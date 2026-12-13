@@ -297,6 +297,9 @@ main{background:url(wm.png) no-repeat center 58%/min(62vw,560px)}
 .fig.link.hot b{color:var(--or)}
 .fig .go{display:block;font-size:13px;font-weight:600;color:var(--red);margin-top:4px}
 @media (max-width:760px){.dfigs .fig.link:nth-child(n){border-top:0}}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg2 label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}.seg2 input{margin-top:4px;width:auto;min-height:0;accent-color:var(--red)}.seg2 b{display:block;font-size:14px;color:var(--ink)}.seg2 small{display:block;font-size:12px;color:var(--mute);font-weight:400;margin-top:2px}.seg2 label:has(input:checked){border-color:var(--red);background:var(--redsoft)}
+form[data-mode=pk] .only-co,form[data-mode=co] .only-pk{display:none!important}.fg>.only-pk,.fg>.only-co{display:contents}
+@media (max-width:640px){.seg2{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -408,19 +411,35 @@ function progText(c){const h=heldN(c),t=+c.totalSessions||0;return t?('Đã họ
 const progBar=c=>{const t=+c.totalSessions||0;return t?'<div class="prog" style="margin-top:6px"><i style="width:'+Math.min(100,heldN(c)/t*100)+'%;background:var(--red)"></i></div>':''};
 const sessBtnData=(c,d,st)=>esc(c.id+'|'+d+'|'+st);
 const schedText=c=>c.schedule.length?c.schedule.map(g=>[...g.days].sort((a,b)=>a-b).map(d=>DS[d]).join(' · ')+', '+g.start+'–'+g.end).join('; '):'Chưa xếp lịch';
-const paidOf=s=>s.payments.filter(p=>(p.cycle||1)===(s.fee.cycle||1)).reduce((a,p)=>a+(+p.amount||0),0);
+function courseList(c){const t=today(),hk=Object.keys(c.held||{}).sort(),from=c.startDate?pd(c.startDate):hk.length?pd(hk[0].slice(0,10)):addDays(t,-28),total=+c.totalSessions||0,horizon=ymd(addDays(t,14));
+ const show=[];if((c.schedule||[]).some(g=>(g.days||[]).length))for(let i=0;i<1500&&show.length<400;i++){const d=ymd(addDays(from,i));if(total?show.length>=total&&d>horizon:d>horizon)break;c.schedule.filter(g=>(g.days||[]).includes(dow(pd(d)))).sort((a,b)=>String(a.start).localeCompare(String(b.start))).forEach(g=>show.push({d,st:g.start}))}
+ if(total&&show.length>total&&show.slice(total).every(x=>!isHeld(c,x.d,x.st)))show.length=total;return show}
+const isPk=s=>s.fee.cycleType!=='course';
+function feeCalc(s){const f=s.fee,c=cls(s.classId)||{held:{},schedule:[]};
+ if(!isPk(s)){const paid=s.payments.filter(p=>(p.cycle||1)===(f.cycle||1)).reduce((a,p)=>a+(+p.amount||0),0),owed=+f.amount||0;return{pk:false,owed,paid,rem:Math.max(0,owed-paid),due:f.due,cur:owed,curPaid:paid,detail:'Theo khóa'+(+c.totalSessions?' · '+c.totalSessions+' buổi':'')}}
+ const N=Math.max(1,+f.sessions||8),price=+f.amount||0,from=f.from||'';
+ const held=Object.keys(c.held||{}).filter(k=>!from||k.slice(0,10)>=from).length;
+ const tot=+c.totalSessions||0,maxPk=tot?Math.max(1,Math.ceil(tot/N)):Infinity;
+ const n=Math.min(Math.floor(held/N)+1,maxPk),owed=n*price;
+ const paid=s.payments.reduce((a,p)=>a+(+p.amount||0),0);
+ const list=courseList(c).filter(x=>!from||x.d>=from),first=list[(n-1)*N];
+ const inPk=Math.min(N,held-(n-1)*N),done=tot&&held>=tot;
+ const prevPaid=Math.max(0,Math.min(price,paid-(n-1)*price));
+ return{pk:true,n,N,owed,paid,rem:Math.max(0,owed-paid),due:first?first.d:(f.due||''),cur:price,curPaid:prevPaid,held,detail:N+' buổi/gói · đang ở gói '+n+' (buổi '+((n-1)*N+1)+'–'+(n*N)+'), đã học '+Math.max(0,inPk)+'/'+N+(done?' · đã hết khóa':'')}}
+const paidOf=s=>feeCalc(s).paid;
 const lastPay=s=>s.payments.reduce((m,p)=>!m||p.date>m?p.date:m,'');
 function feeSt(s){
- const f=s.fee,paid=paidOf(s),due=pd(f.due),t=today(),late=due&&due<t;
- if(f.amount>0&&paid>=f.amount)return{k:'ok',t:'Đã đóng'};
- if(late)return{k:'bad',t:'Quá hạn'};
- if(paid>0)return{k:'warn',t:'Đóng một phần'};
+ const x=feeCalc(s),due=pd(x.due),t=today(),late=due&&due<t;
+ if(x.owed>0&&x.rem<=0)return{k:'ok',t:'Đã đóng'};
+ if(late)return{k:'bad',t:x.pk&&x.rem>x.cur?'Nợ '+Math.ceil(x.rem/Math.max(1,x.cur))+' gói':'Quá hạn'};
+ if(x.curPaid>0)return{k:'warn',t:'Đóng một phần'};
+ if(x.pk&&due&&due>t)return{k:'warn',t:'Sắp đến hạn'};
  return{k:'bad',t:'Chưa đóng'};
 }
 const pill=st=>'<span class="pill p-'+st.k+'">'+esc(st.t)+'</span>';
-function dueText(s){const d=pd(s.fee.due);if(!d)return'Chưa đặt hạn';const n=daysBetween(today(),d);return n<0?'Quá hạn '+(-n)+' ngày':n===0?'Hạn hôm nay':'Hạn '+fmtDM(d)+' · còn '+n+' ngày'}
-const cycleText=f=>f.cycleType==='course'?'Theo khóa':(f.sessions||0)+' buổi/khóa';
-function feeAlerts(){const t=today(),lim=addDays(t,7);return S.students.filter(s=>{const c=cls(s.classId);if(!c||c.status!=='active')return false;const st=feeSt(s);if(st.k==='ok')return false;const d=pd(s.fee.due);return !d||d<=lim}).sort((a,b)=>(a.fee.due||'').localeCompare(b.fee.due||''))}
+function dueText(s){const x=feeCalc(s);if(x.owed>0&&x.rem<=0)return x.pk?'Đã đóng đủ đến gói '+x.n+(x.paid>x.owed?' · trả trước '+money(x.paid-x.owed):''):'Đã đóng đủ';const d=pd(x.due);if(!d)return'Chưa đặt hạn';const n=daysBetween(today(),d);return n<0?'Quá hạn '+(-n)+' ngày':n===0?'Hạn hôm nay':'Hạn '+fmtDM(d)+' · còn '+n+' ngày'}
+const cycleText=f=>f.cycleType==='course'?'Theo khóa':(f.sessions||8)+' buổi/gói';
+function feeAlerts(){const t=today(),lim=addDays(t,7);return S.students.filter(s=>{const c=cls(s.classId);if(!c||c.status!=='active')return false;const st=feeSt(s);if(st.k==='ok')return false;const d=pd(feeCalc(s).due);return !d||d<=lim}).sort((a,b)=>(feeCalc(a).due||'').localeCompare(feeCalc(b).due||''))}
 const sub=(aid,sid)=>(S.subs[aid]&&S.subs[aid][sid])||{st:'none',score:'',comment:''};
 function prog(a){const ss=studentsOf(a.classId);let g=0,sb=0;ss.forEach(s=>{const x=sub(a.id,s.id).st;if(x==='graded')g++;else if(x==='submitted')sb++});return{n:ss.length,g,sb}}
 const pendingTotal=()=>S.assignments.filter(a=>cls(a.classId)?.status==='active').reduce((n,a)=>n+prog(a).sb,0);
@@ -537,7 +556,7 @@ function vClassDetail(c){
 }
 
 /* ---------- Fees ---------- */
-function feeSum(ss){const tot=ss.reduce((n,s)=>n+(+s.fee.amount||0),0),got=ss.reduce((n,s)=>n+Math.min(paidOf(s),+s.fee.amount||0),0);return{tot,got,rem:tot-got,ok:ss.filter(s=>feeSt(s).k==='ok').length,warn:ss.filter(s=>feeSt(s).k==='warn').length,bad:ss.filter(s=>feeSt(s).k==='bad').length}}
+function feeSum(ss){const X=ss.map(feeCalc),tot=X.reduce((n,x)=>n+x.owed,0),got=X.reduce((n,x)=>n+Math.min(x.paid,x.owed),0);return{tot,got,rem:tot-got,ok:ss.filter(s=>feeSt(s).k==='ok').length,warn:ss.filter(s=>feeSt(s).k==='warn').length,bad:ss.filter(s=>feeSt(s).k==='bad').length}}
 function vFees(){
  if(filt.feeCls&&cls(filt.feeCls))return vFeeClass(cls(filt.feeCls));
  const list=S.classes.filter(c=>c.status==='active').concat(S.classes.filter(c=>c.status!=='active'));
@@ -552,7 +571,7 @@ function vFeeClass(c){
  return '<button class="back" data-a="feeBack">‹ Tất cả lớp</button>'+head('Học phí · '+c.name,esc(schedText(c)))+
  '<div class="figs money" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fig"><b>'+money(f.tot)+'</b><span>Phải thu</span></div><div class="fig" style="border-left:1px solid var(--line);padding-left:18px"><b style="color:var(--ok)">'+money(f.got)+'</b><span>Đã thu</span></div><div class="fig hot" style="border-left:1px solid var(--line);padding-left:18px;border-top:0"><b>'+money(f.rem)+'</b><span>Còn thiếu</span></div></div>'+
  '<div class="filters"><div class="seg">'+segB('all','Tất cả')+segB('ok','Đã đóng')+segB('warn','Một phần')+segB('bad','Chưa đóng')+'</div></div>'+
- (ss.length?'<div class="scroll"><table class="tbl stack"><thead><tr><th>Học sinh</th><th class="r">Học phí</th><th class="r">Đã đóng</th><th class="r">Còn thiếu</th><th>Hạn đóng</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+ss.map(s=>{const p=paidOf(s),rem=Math.max(0,s.fee.amount-p),lp=s.payments.filter(x=>x.date===lastPay(s)).slice(-1)[0];return '<tr class="click" data-a="fee" data-id="'+s.id+'"><td><b>'+esc(s.name)+'</b>'+(lp&&lp.note?'<div class="muted small">'+esc(lp.note)+'</div>':'')+'</td><td class="r">'+money(s.fee.amount)+'<div class="muted small">'+esc(cycleText(s.fee))+'</div></td><td class="r" style="color:var(--ok);font-weight:600">'+money(p)+'</td><td class="r" style="font-weight:600;color:'+(rem?'var(--bad)':'var(--mute)')+'">'+money(rem)+'</td><td>'+fmtD(s.fee.due)+'</td><td>'+pill(feeSt(s))+'</td><td class="r"><span class="btn sm">Ghi nhận</span></td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">Không có học sinh nào ở mục này.</div>');
+ (ss.length?'<div class="scroll"><table class="tbl stack"><thead><tr><th>Học sinh</th><th class="r">Học phí</th><th class="r">Đã đóng</th><th class="r">Còn thiếu</th><th>Hạn đóng</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+ss.map(s=>{const x=feeCalc(s),p=x.paid,rem=x.rem,lp=s.payments.filter(x=>x.date===lastPay(s)).slice(-1)[0];return '<tr class="click" data-a="fee" data-id="'+s.id+'"><td><b>'+esc(s.name)+'</b>'+(lp&&lp.note?'<div class="muted small">'+esc(lp.note)+'</div>':'')+'</td><td class="r">'+money(x.owed)+'<div class="muted small">'+esc(x.pk?(x.n>1?x.n+' gói × '+money(x.cur):cycleText(s.fee)):'Theo khóa')+'</div></td><td class="r" style="color:var(--ok);font-weight:600">'+money(p)+'</td><td class="r" style="font-weight:600;color:'+(rem?'var(--bad)':'var(--mute)')+'">'+money(rem)+'</td><td>'+fmtD(x.due)+'</td><td>'+pill(feeSt(s))+'</td><td class="r"><span class="btn sm">Ghi nhận</span></td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">Không có học sinh nào ở mục này.</div>');
 }
 
 /* ---------- Assignments ---------- */
@@ -601,8 +620,17 @@ function clsForm(c){
  '<div class="f full"><span>Màu trên lịch</span><div class="colors">'+COLORS.map(col=>'<label><input type="radio" name="color" value="'+col+'"'+(e.color===col?' checked':'')+' aria-label="Màu '+col+'"><span style="background:'+col+'"></span></label>').join('')+'</div></div>'+
  field('Ngày bắt đầu khóa','<input type="date" name="startDate" id="cStart" value="'+esc(e.startDate||'')+'">')+field('Tổng số buổi của khóa','<input type="number" min="0" name="totalSessions" id="cTotal" value="'+esc(e.totalSessions||'')+'" placeholder="VD: 20">')+
  field('Ghi chú lớp','<textarea name="note" id="cNote" rows="2">'+esc(e.note)+'</textarea>',true)+
- '</div><div id="ferr"></div><div class="mfoot"><button type="button" class="btn" data-a="close">Hủy</button><button class="btn pri">Lưu lớp</button></div></form>',true);
+ '<div class="f full" style="margin-top:8px"><span style="font-size:16px;color:var(--ink)">Học phí mặc định của lớp</span><small>Học sinh mới thêm vào lớp sẽ dùng cách tính này.</small></div>'+feeFields(e.fee||{cycleType:'sessions',sessions:8},'cf',false)+(c&&studentsOf(c.id).length?'<label class="f full" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="applyAll" style="width:auto;min-height:0"><span style="margin:0">Áp dụng cho cả '+studentsOf(c.id).length+' học sinh hiện có của lớp</span></label>':'')+
+ '</div><div id="ferr"></div><div class="mfoot"><button type="button" class="btn" data-a="close">Hủy</button><button class="btn pri">Lưu lớp</button></div></form>',true);syncFeeMode();
 }
+function feeFields(f,pre,withDue){f=f||{};const pk=f.cycleType!=='course';
+ return '<div class="f full feemode"><span>Cách tính học phí</span><div class="seg2">'+
+ '<label><input type="radio" name="cycleType" value="sessions"'+(pk?' checked':'')+'><span><b>Theo gói buổi, lũy tiến</b><small>VD: 8 buổi = 800k. Học hết gói thì tự tính tiếp gói mới.</small></span></label>'+
+ '<label><input type="radio" name="cycleType" value="course"'+(!pk?' checked':'')+'><span><b>Theo khóa</b><small>Một khoản cho cả khóa, số buổi theo “Tổng số buổi của khóa”.</small></span></label></div></div>'+
+ field('<span class="only-pk">Giá mỗi gói</span><span class="only-co">Học phí cả khóa</span>','<input type="text" inputmode="numeric" name="'+pre+'amount" value="'+(f.amount?new Intl.NumberFormat('vi-VN').format(f.amount):'')+'" placeholder="VD: 800k hoặc 3,2tr">',false,'Có thể gõ 800k, 3tr, 3.200.000')+
+ '<div class="only-pk">'+field('Số buổi mỗi gói','<input type="number" min="1" name="'+pre+'sessions" value="'+esc(f.sessions||8)+'">')+'</div>'+
+ (withDue?'<div class="only-pk">'+field('Bắt đầu tính buổi từ ngày','<input type="date" name="'+pre+'from" value="'+esc(f.from||'')+'">',false,'Để trống nếu học từ đầu khóa. Học sinh vào giữa khóa thì chọn ngày vào học.')+'</div><div class="only-co">'+field('Hạn đóng','<input type="date" name="'+pre+'due" value="'+esc(f.due||ymd(addDays(today(),7)))+'">')+'</div>':'')}
+function syncFeeMode(root){(root||document).querySelectorAll('form').forEach(f=>{const r=f.querySelector('input[name=cycleType]:checked');if(r)f.dataset.mode=r.value==='course'?'co':'pk'})}
 function stuForm(s,cid){
  const e=s||{name:'',contact:'',note:'',classId:cid||sel.cls||(active()[0]||S.classes[0]||{}).id,fee:{amount:0,cycleType:'sessions',sessions:20,due:ymd(addDays(today(),7))}};
  if(!S.classes.length){toast('Hãy tạo lớp trước khi thêm học sinh');return}
@@ -610,8 +638,8 @@ function stuForm(s,cid){
  field('Họ tên','<input type="text" name="name" id="sName" required value="'+esc(e.name)+'">',true)+
  field('Lớp','<select name="classId" id="sClass">'+S.classes.map(c=>'<option value="'+c.id+'"'+(c.id===e.classId?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</select>')+
  field('Thông tin liên lạc','<input type="text" name="contact" id="sContact" value="'+esc(e.contact)+'" placeholder="SĐT / Zalo / WeChat">')+
- (s?'':field('Học phí mỗi kỳ','<input type="text" inputmode="numeric" name="amount" id="sAmount" placeholder="VD: 3.200.000 hoặc 3,2tr">',false,'Có thể gõ 500k, 3tr, 3.200.000')+field('Hạn đóng','<input type="date" name="due" id="sDue" value="'+esc(e.fee.due)+'">')+field('Chu kỳ đóng','<select name="cycleType" id="sCycle"><option value="sessions">Theo số buổi</option><option value="course">Theo khóa</option></select>')+field('Số buổi mỗi kỳ','<input type="number" name="sessions" id="sSessions" min="1" value="20">'))+
- '</div><div class="mfoot"><button type="button" class="btn" data-a="close">Hủy</button><button class="btn pri">Lưu</button></div></form>');
+ (s?'':(()=>{const c=cls(e.classId)||{};return feeFields(c.fee||{cycleType:'sessions',sessions:8},'',true)})())+
+ '</div><div class="mfoot"><button type="button" class="btn" data-a="close">Hủy</button><button class="btn pri">Lưu</button></div></form>');syncFeeMode();
 }
 let formFiles=[];
 const blobOk=u=>/^https:\/\//i.test(u||'')||/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(u||'');
@@ -644,16 +672,17 @@ function taskForm(a,cid){
  '</div><div class="mfoot"><button type="button" class="btn" data-a="close">Hủy</button><button class="btn pri">'+(a?'Lưu':'Giao bài')+'</button></div></form>',true);
 }
 function feeModal(id){
- const s=stu(id);if(!s)return;const f=s.fee,paid=paidOf(s),st=feeSt(s),c=cls(s.classId);
+ const s=stu(id);if(!s)return;const f=s.fee,X=feeCalc(s),paid=X.paid,st=feeSt(s),c=cls(s.classId);
  const cycles=[...new Set(s.payments.map(p=>p.cycle||1))].sort((a,b)=>b-a);
- const hist=cycles.map(cy=>'<div class="cyc">'+(cy===(f.cycle||1)?'Kỳ hiện tại':'Kỳ '+cy)+'</div>'+s.payments.filter(p=>(p.cycle||1)===cy).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>'<div class="pay"><span>'+fmtD(p.date)+'</span><div><b>'+money(p.amount)+'</b>'+(p.note?'<div class="muted small">'+esc(p.note)+'</div>':'')+'</div><button class="btn sm ghost danger" data-a="delPay" data-id="'+p.id+'" aria-label="Xóa lần đóng">Xóa</button></div>').join('')).join('');
+ const hist=cycles.map(cy=>(X.pk&&cycles.length<2?'':'<div class="cyc">'+(cy===(f.cycle||1)?'Kỳ hiện tại':'Kỳ '+cy)+'</div>')+s.payments.filter(p=>(p.cycle||1)===cy).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>'<div class="pay"><span>'+fmtD(p.date)+'</span><div><b>'+money(p.amount)+'</b>'+(p.note?'<div class="muted small">'+esc(p.note)+'</div>':'')+'</div><button class="btn sm ghost danger" data-a="delPay" data-id="'+p.id+'" aria-label="Xóa lần đóng">Xóa</button></div>').join('')).join('');
  modal(esc(s.name),'<p class="muted" style="margin:-12px 0 16px">'+esc(c?.name||'')+' · '+esc(s.contact||'')+'</p>'+
  '<div class="row" style="justify-content:space-between;margin-bottom:12px">'+pill(st)+'<span class="muted small">'+dueText(s)+'</span></div>'+
- '<div class="feetop"><div><span>Học phí kỳ này</span><b>'+money(f.amount)+'</b></div><div><span>Đã đóng</span><b style="color:var(--ok)">'+money(paid)+'</b></div><div><span>Còn thiếu</span><b style="color:'+(f.amount-paid>0?'var(--bad)':'var(--ok)')+'">'+money(Math.max(0,f.amount-paid))+'</b></div></div>'+
- '<div class="prog"><i style="width:'+(f.amount?Math.min(100,paid/f.amount*100):0)+'%;background:var(--'+st.k+')"></i></div>'+
- '<form id="fPay" data-id="'+s.id+'" class="sect"><h3 style="margin-bottom:12px">Ghi nhận lần đóng tiền</h3><div class="fg">'+field('Ngày đóng','<input type="date" name="date" id="pDate" value="'+ymd(today())+'">')+field('Số tiền','<input type="text" inputmode="numeric" name="amount" id="pAmount" placeholder="'+(f.amount-paid>0?new Intl.NumberFormat('vi-VN').format(f.amount-paid):'VD: 500k')+'">')+field('Ghi chú','<textarea name="note" id="pNote" rows="2" placeholder="VD: Đã chuyển khoản đợt 1 ngày 10/12, còn thiếu 500k"></textarea>',true)+'</div><div class="mfoot" style="margin-top:12px"><button class="btn pri">Thêm lần đóng</button></div></form>'+
+ '<p class="muted small" style="margin:0 0 10px">'+esc(X.detail)+'</p>'+
+ '<div class="feetop"><div><span>'+(X.pk?'Phải đóng đến gói '+X.n:'Học phí cả khóa')+'</span><b>'+money(X.owed)+'</b></div><div><span>'+(X.pk?'Đã đóng tổng cộng':'Đã đóng')+'</span><b style="color:var(--ok)">'+money(paid)+'</b></div><div><span>Còn thiếu</span><b style="color:'+(X.rem>0?'var(--bad)':'var(--ok)')+'">'+money(X.rem)+'</b></div></div>'+
+ '<div class="prog"><i style="width:'+(X.owed?Math.min(100,paid/X.owed*100):0)+'%;background:var(--'+st.k+')"></i></div>'+
+ '<form id="fPay" data-id="'+s.id+'" class="sect"><h3 style="margin-bottom:12px">Ghi nhận lần đóng tiền</h3><div class="fg">'+field('Ngày đóng','<input type="date" name="date" id="pDate" value="'+ymd(today())+'">')+field('Số tiền','<input type="text" inputmode="numeric" name="amount" id="pAmount" placeholder="'+(X.rem>0?new Intl.NumberFormat('vi-VN').format(X.rem):'VD: 800k')+'">')+field('Ghi chú','<textarea name="note" id="pNote" rows="2" placeholder="VD: Đã chuyển khoản đợt 1 ngày 10/12, còn thiếu 500k"></textarea>',true)+'</div><div class="mfoot" style="margin-top:12px"><button class="btn pri">Thêm lần đóng</button></div></form>'+
  '<div class="sect"><h3>Lịch sử đóng tiền</h3>'+(hist||'<p class="muted">Chưa có lần đóng nào.</p>')+'</div>'+
- '<form id="fFee" data-id="'+s.id+'" class="sect"><h3 style="margin-bottom:12px">Thiết lập học phí</h3><div class="fg">'+field('Số tiền mỗi kỳ','<input type="text" inputmode="numeric" name="amount" id="fAmount" value="'+new Intl.NumberFormat('vi-VN').format(f.amount)+'">')+field('Hạn đóng kỳ này','<input type="date" name="due" id="fDue" value="'+esc(f.due)+'">')+field('Chu kỳ đóng','<select name="cycleType" id="fCycle"><option value="sessions"'+(f.cycleType==='sessions'?' selected':'')+'>Theo số buổi</option><option value="course"'+(f.cycleType==='course'?' selected':'')+'>Theo khóa</option></select>')+field('Số buổi mỗi kỳ','<input type="number" min="1" name="sessions" id="fSessions" value="'+esc(f.sessions)+'">')+'</div><div class="mfoot" style="margin-top:12px;justify-content:space-between"><button type="button" class="btn" data-a="newCycle" data-id="'+s.id+'">Bắt đầu kỳ mới</button><button class="btn dark">Lưu thiết lập</button></div><p class="muted small">“Bắt đầu kỳ mới” dùng khi học sinh hết khóa: số đã đóng về 0, lịch sử kỳ cũ vẫn được giữ.</p></form>',true);
+ '<form id="fFee" data-id="'+s.id+'" class="sect"><h3 style="margin-bottom:12px">Thiết lập học phí</h3><div class="fg">'+feeFields(f,'',true)+'</div><div class="mfoot" style="margin-top:12px;justify-content:space-between"><span class="only-co"><button type="button" class="btn" data-a="newCycle" data-id="'+s.id+'">Bắt đầu khóa mới</button></span><button class="btn dark">Lưu thiết lập</button></div><p class="muted small only-co">“Bắt đầu khóa mới” dùng khi học sinh học tiếp khóa sau: số đã đóng về 0, lịch sử khóa cũ vẫn được giữ.</p><p class="muted small only-pk">Gói mới tự được tính khi bạn tick đủ số buổi của gói ở mục “Buổi học” của lớp. Hạn đóng là ngày của buổi đầu tiên trong gói.</p></form>',true);syncFeeMode();
 }
 
 /* ---------- settings / backup ---------- */
@@ -870,6 +899,7 @@ document.addEventListener('input',e=>{
  const g=e.target.closest('.grade');if(g&&e.target.dataset.f)gradeEdit(g,e.target.dataset.f,e.target.value);
 });
 document.addEventListener('change',e=>{
+ if(e.target.name==='cycleType')syncFeeMode();
  if(e.target.id==='fcls'){filt.feeCls=e.target.value;render()}
  if(e.target.id==='ftcls'){filt.task=e.target.value;render()}
  if(e.target.id==='tClass'){$('#tSession').innerHTML=sessOpts(e.target.value,nextSess(e.target.value))}
@@ -894,9 +924,9 @@ document.addEventListener('submit',e=>{
  if(f.id==='fCls'){
   const groups=[...f.querySelectorAll('.sg')].map(r=>({days:[...r.querySelectorAll('input[type=checkbox]:checked')].map(x=>+x.value),start:r.querySelector('.ts').value,end:r.querySelector('.te').value})).filter(g=>g.days.length);
   if(groups.some(g=>!g.start||!g.end||mins(g.end)<=mins(g.start))){$('#ferr').innerHTML='<p class="formerr">Giờ kết thúc phải sau giờ bắt đầu.</p>';return}
-  const data={name:v('name'),level:v('level'),link:v('link'),status:v('status'),color:f.querySelector('input[name=color]:checked')?.value||COLORS[0],note:v('note'),schedule:groups,startDate:v('startDate'),totalSessions:+v('totalSessions')||0};
+  const data={name:v('name'),level:v('level'),link:v('link'),status:v('status'),color:f.querySelector('input[name=color]:checked')?.value||COLORS[0],note:v('note'),schedule:groups,startDate:v('startDate'),totalSessions:+v('totalSessions')||0,fee:{cycleType:f.querySelector('input[name=cycleType]:checked')?.value||'sessions',amount:parseMoney(v('cfamount')),sessions:+v('cfsessions')||8}};const applyAll=f.elements.applyAll&&f.elements.applyAll.checked;
   if(data.status==='active'&&!f.dataset.force){const mine=slotsOf(Object.assign({},data,{name:data.name})),others=active().filter(c=>c.id!==id).flatMap(slotsOf),hit=[];mine.forEach(a=>others.forEach(b=>{if(a.day===b.day&&a.s<b.e&&b.s<a.e)hit.push(DN[a.day]+' '+b.start+'–'+b.end+' ('+esc(b.c.name)+')')}));if(hit.length){f.dataset.force='1';$('#ferr').innerHTML='<p class="formerr">Trùng lịch với: '+hit.join(', ')+'. Bấm “Lưu lớp” lần nữa nếu vẫn muốn lưu.</p>';return}}
-  snap();let c=id&&cls(id);if(c)Object.assign(c,data);else{c=Object.assign({id:uid(),held:{}},data);S.classes.push(c)}
+  snap();let c=id&&cls(id);if(c)Object.assign(c,data);else{c=Object.assign({id:uid(),held:{}},data);S.classes.push(c)}if(applyAll)studentsOf(c.id).forEach(s=>Object.assign(s.fee,{cycleType:data.fee.cycleType,amount:data.fee.amount,sessions:data.fee.sessions}));
   persist();closeModal();go('lop-hoc',{cls:c.id});toast(id?'Đã lưu thay đổi':'Đã tạo lớp mới',!id?false:true);return}
  if(f.id==='fMat'){
   const c=cls(id),url=v('url');if(!c)return;if(!safeUrl(url)){$('#ferr').innerHTML='<p class="formerr">Link phải bắt đầu bằng https://</p>';return}
@@ -905,7 +935,7 @@ document.addEventListener('submit',e=>{
   persist();closeModal();render();toast(n!==''?'Đã lưu tài liệu':'Đã thêm tài liệu cho lớp',true);return}
  if(f.id==='fStu'){
   snap();let s=id&&stu(id);const base={name:v('name'),classId:v('classId'),contact:v('contact')};
-  if(s)Object.assign(s,base);else{s=Object.assign({id:uid(),payments:[],fee:{amount:parseMoney(v('amount')),due:v('due'),cycleType:v('cycleType'),sessions:+v('sessions')||20,cycle:1}},base);S.students.push(s)}
+  if(s)Object.assign(s,base);else{s=Object.assign({id:uid(),payments:[],fee:{amount:parseMoney(v('amount')),due:v('due'),from:v('from'),cycleType:f.querySelector('input[name=cycleType]:checked')?.value||'sessions',sessions:+v('sessions')||8,cycle:1}},base);S.students.push(s)}
   persist();closeModal();render();toast(id?'Đã lưu học sinh':'Đã thêm '+s.name,!!id);return}
  if(f.id==='fTask'){
   snap();let a=id&&task(id);const data={title:v('title'),classId:v('classId'),type:v('type'),due:v('due'),scale:+v('scale'),content:f.elements.content.value,session:v('session'),files:formFiles.slice(),published:f.elements.published?f.elements.published.checked:(a?a.published!==false:true)};
@@ -915,7 +945,7 @@ document.addEventListener('submit',e=>{
   const s=stu(id),amt=parseMoney(v('amount'));if(!amt){f.elements.amount.focus();return}
   snap();s.payments.push({id:uid(),cycle:s.fee.cycle||1,date:v('date')||ymd(today()),amount:amt,note:f.elements.note.value.trim()});persist();render();feeModal(id);toast('Đã ghi nhận '+money(amt),true);return}
  if(f.id==='fFee'){
-  const s=stu(id);snap();Object.assign(s.fee,{amount:parseMoney(v('amount')),due:v('due'),cycleType:v('cycleType'),sessions:+v('sessions')||s.fee.sessions});persist();render();feeModal(id);toast('Đã lưu thiết lập học phí',true);return}
+  const s=stu(id);snap();Object.assign(s.fee,{amount:parseMoney(v('amount')),cycleType:f.querySelector('input[name=cycleType]:checked')?.value||'sessions',sessions:+v('sessions')||s.fee.sessions||8,from:v('from')});if(f.elements.due)s.fee.due=v('due');persist();render();feeModal(id);toast('Đã lưu thiết lập học phí',true);return}
 });
 /* Pinyin helper: Alt+P or button converts tone numbers in focused field */
 document.addEventListener('keydown',e=>{if(e.altKey&&(e.key==='p'||e.key==='π')&&e.target.matches('textarea,input[type=text]')){e.preventDefault();const t=e.target;t.value=pinyinNum(t.value);t.dispatchEvent(new Event('input',{bubbles:true}))}});
